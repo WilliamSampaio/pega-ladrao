@@ -140,15 +140,18 @@ Publique somente a function agendada depois da validacao local:
 npx firebase-tools deploy --only functions:limparDadosExpirados
 ```
 
-### Segurança E SDD
+### Segurança, Design E OpenSpec
 
-- Leia `docs/security.md` antes de alterar coleta de evidências ou regras Firebase.
-- As specs SDD ficam em `docs/sdd/`.
-- Mudanças relevantes devem atualizar a spec correspondente e incluir verificação.
+`knowledge` é um repositório irmão de `source` no workspace. Em um clone
+isolado de `source`, consulte o repositório `knowledge` separadamente.
+
+- Consulte o [índice do OpenSpec](../knowledge/openspec/README.md), as [specs vigentes](../knowledge/openspec/specs/) e as [mudanças em andamento](../knowledge/openspec/changes/).
+- Leia o [guia de segurança](../knowledge/policies/security.md) antes de alterar a coleta de evidências ou as regras Firebase e consulte o [sistema de design](../knowledge/product/DESIGN.md) para mudanças na interface.
+- Atualize a spec correspondente para mudanças relevantes e inclua a verificação. Rode `openspec validate --all --strict --no-interactive` na raiz de `knowledge`.
 
 ### Solução De Problemas
 
 - Erro ao gerar comprovante: verifique `.env.local`, Authentication Anonymous e regras publicadas.
 - Sem acessos no painel: publique `firestore.indexes.json` e confirme que abriu `/acessos` no mesmo navegador que gerou o comprovante.
-- Fotos não aparecem: verifique Storage Rules e permissões de câmera no navegador.
+- Fotos não aparecem no painel: confira as Storage Rules e o [CORS do bucket](../knowledge/policies/security.md#fotos-no-painel) para a origem do gerador.
 - `npm run test:rules` falha por porta ocupada: ajuste as portas em `firebase.json` na seção `emulators`.

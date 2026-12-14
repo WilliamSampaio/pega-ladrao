@@ -9,8 +9,12 @@ centralized in `src/firebase.js` and anonymous auth helpers in `src/auth.js`.
 
 Firebase configuration and rules live at the repository root: `firebase.json`,
 `firestore.rules`, `storage.rules`, and `firestore.indexes.json`. Public static
-assets are in `public/`; receipt screenshots are in `prints/`. SDD specs and
-security notes are under `docs/`.
+assets are in `public/`; receipt screenshots are in `prints/`.
+
+`knowledge` is a sibling repository of `source` in the workspace. For a
+standalone clone of `source`, consult `knowledge` separately. See the
+[OpenSpec index](../knowledge/openspec/README.md), [current specs](../knowledge/openspec/specs/),
+[active changes](../knowledge/openspec/changes/), and [design system](../knowledge/product/DESIGN.md).
 
 ## Build, Test, and Development Commands
 
@@ -48,9 +52,10 @@ Firebase project configuration.
 
 Every code change, including features, bug fixes, hotfixes, refactors, and
 configuration changes, must be reflected in the related project guidance before
-handoff. Update the relevant docs, README sections, AGENTS instructions, SDD
-specs, and automated or manual tests/checks in the same change whenever behavior,
+handoff. Update the relevant guides, README sections, AGENTS instructions,
+OpenSpec specs, and automated or manual tests/checks in the same change whenever behavior,
 commands, configuration, security posture, or developer workflow is affected.
+Run `openspec validate --all --strict --no-interactive` from the root of `knowledge`.
 
 ## Commit & Pull Request Guidelines
 
@@ -66,4 +71,6 @@ rules, indexes, or environment variables that must be deployed.
 
 Do not commit `.env.local` or secret values. Keep `.env.example` as the public
 template. Anonymous Auth must be enabled in Firebase. When changing evidence
-capture or access rules, update `docs/security.md` and the relevant SDD spec.
+capture or access rules, update the [security guide](../knowledge/policies/security.md)
+and the relevant OpenSpec spec. For photo troubleshooting, see
+[Photos in the panel](../knowledge/policies/security.md#fotos-no-painel).
